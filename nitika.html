@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff5f9e, #ff8fb1, #ffd1dc);
+      background-size: 200% 200%;
+      animation: gradientMove 10s ease infinite;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+
+    body {
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 2.2rem;
+      color: #e91e63;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 0.9rem 1.8rem;
+      font-size: 1.05rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff3366, #ff5f9e);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(255, 51, 102, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 51, 102, 0.6);
+    }
+
+    #noBtn {
+      background: #f2f2f2;
+      color: #666;
+    }
+
+    #noBtn:hover {
+      transform: scale(0.95);
+      background: #e0e0e0;
+    }
+
+    .message {
+      display: none;
+      margin-top: 2rem;
+      font-size: 1.4rem;
+      color: #e91e63;
+      font-weight: 600;
+    }
+
+    .date {
+      margin-top: 0.6rem;
+      font-size: 1.1rem;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .signature {
+      margin-top: 0.8rem;
+      font-size: 1.4rem;
+      color: #e91e63;
+      font-family: 'Allura', cursive;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 1.2rem;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 12px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.85);
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <div class="card">
+    <h1>Nitika, will you be my Valentine? 💖</h1>
+    <p>I promise cute dates, endless laughs, and lots of love.</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="message" id="message">Yay! You just made my heart very happy 🥰</div>
+    <div class="message fade-in" id="finalMessage">
+      <div>Our Valentine date is booked 💕</div>
+      <div class="date">14 Feb · Dinner &amp; Long Walk 🍽️🌙</div>
+      <div class="signature">— Yours, Harsh</div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    function startSparkles() {
+      for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.textContent = '✨';
+        sparkle.style.position = 'fixed';
+        sparkle.style.left = Math.random() * 100 + 'vw';
+        sparkle.style.top = Math.random() * 100 + 'vh';
+        sparkle.style.fontSize = (12 + Math.random() * 10) + 'px';
+        sparkle.style.opacity = 0;
+        sparkle.style.transition = 'opacity 2s ease';
+        sparkle.style.pointerEvents = 'none';
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.style.opacity = 0.8, 200);
+        setTimeout(() => sparkle.remove(), 5000);
+      }
+    }
+    let slowHearts = false;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+
+    yesBtn.addEventListener('click', () => {
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.6;
+      music.play().catch(() => {});
+      message.style.display = 'block';
+      yesBtn.style.display = 'none';
+      noBtn.style.display = 'none';
+      burstHearts(25);
+
+      setTimeout(() => {
+        message.style.display = 'none';
+        document.getElementById('finalMessage').style.display = 'block';
+        slowHearts = true;
+        document.body.style.animationDuration = '30s';
+        startSparkles();
+      }, 2500);
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = slowHearts ? (8 + Math.random() * 4) + 's' : (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), slowHearts ? 12000 : 7000);
+    }
+
+    function burstHearts(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createHeart, i * 120);
+      }
+    }
+
+    // Gentle background hearts
+    setInterval(() => {
+      if (slowHearts) {
+        setTimeout(createHeart, 1200);
+      } else {
+        createHeart();
+      }
+    }, 800);
+  </script>
+</body>
+</html>
